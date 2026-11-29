@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Le bureau des agents — Atlas Distribution</title>
+  <meta name="description" content="Une équipe d'agents IA qui fait le travail : veille, réponses clients, rapport hebdo, prospection.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="barre">
+    <div class="marque">
+      <span class="logo" aria-hidden="true"><span></span><span></span><span></span></span>
+      <span><strong>Atlas Distribution</strong> <em>le bureau des agents</em></span>
+    </div>
+    <span class="mode" id="mode">Mode démonstration</span>
+  </header>
+
+  <main class="page">
+    <section class="intro">
+      <h1>Votre équipe d'agents</h1>
+      <p>Chaque agent suit les instructions écrites dans son fichier <code>agents/&lt;nom&gt;.md</code>. Donnez-lui un texte, lancez, relisez.</p>
+      <dl class="totaux" id="totaux"></dl>
+    </section>
+
+    <nav class="onglets" role="tablist" aria-label="Vues">
+      <button class="onglet actif" type="button" role="tab" data-vue="agents" aria-selected="true">Agents</button>
+      <button class="onglet" type="button" role="tab" data-vue="equipe" aria-selected="false">Équipe</button>
+      <button class="onglet" type="button" role="tab" data-vue="historique" aria-selected="false">Historique <span id="n-historique"></span></button>
+    </nav>
+
+    <!-- Vue Agents -->
+    <section class="vue vue-agents" id="vue-agents">
+      <ul class="liste-agents" id="liste-agents" aria-label="Agents"></ul>
+
+      <article class="poste" id="poste" aria-live="polite">
+        <header class="poste-tete">
+          <div>
+            <h2 id="p-nom"></h2>
+            <p id="p-role" class="role"></p>
+          </div>
+          <button class="btn btn-lien" type="button" id="p-voir-instructions">Voir les instructions</button>
+        </header>
+        <pre class="instructions" id="p-instructions" hidden></pre>
+
+        <label class="champ">
+          <span id="p-consigne"></span>
+          <textarea id="p-entree" rows="6"></textarea>
+        </label>
+        <div class="actions">
+          <button class="btn btn-plein" type="button" id="p-lancer">Lancer</button>
+          <button class="btn btn-lien" type="button" id="p-exemple">Remettre l'exemple</button>
+          <span class="etat" id="p-etat" aria-live="polite"></span>
+        </div>
+
+        <div class="sortie" id="p-sortie" hidden>
+          <div class="sortie-tete">
+            <span id="p-source"></span>
+            <span id="p-cout" class="cout"></span>
+          </div>
+          <div class="sortie-texte" id="p-texte"></div>
+          <div class="actions">
+            <button class="btn" type="button" id="p-copier">Copier</button>
+            <button class="btn" type="button" id="p-transmettre">Transmettre à un autre agent ›</button>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Vue Équipe : deux agents à la suite -->
+    <section class="vue vue-equipe" id="vue-equipe" hidden>
+      <div class="chaine">
+        <label class="champ"><span>1. Premier agent</span><select id="e-agent1"></select></label>
+        <span class="fleche" aria-hidden="true">→</span>
+        <label class="champ"><span>2. Reçoit le résultat et continue</span><select id="e-agent2"></select></label>
+      </div>
+      <label class="champ">
+        <span>Texte de départ (pour le premier agent)</span>
+        <textarea id="e-entree" rows="5"></textarea>
+      </label>
+      <div class="actions">
+        <button class="btn btn-plein" type="button" id="e-lancer">Lancer l'équipe</button>
+        <span class="etat" id="e-etat" aria-live="polite"></span>
+      </div>
+      <div class="etapes" id="e-etapes"></div>
+    </section>
+
+    <!-- Vue Historique -->
+    <section class="vue vue-historique" id="vue-historique" hidden>
+      <div class="actions actions-historique">
+        <p class="aide">Les lancements sont gardés dans ce navigateur (les 50 derniers).</p>
+        <button class="btn btn-lien" type="button" id="h-vider">Vider l'historique</button>
+      </div>
+      <ol class="historique" id="historique"></ol>
+    </section>
+
+    <footer class="pied">Atlas Distribution est une entreprise inventée pour la formation. Toutes les données sont fictives.</footer>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="agents/agents.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

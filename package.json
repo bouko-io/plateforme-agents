@@ -1,0 +1,11 @@
+{
+  "name": "plateforme-agents",
+  "private": true,
+  "type": "module",
+  "description": "Plateforme d'agents IA (kit de départ, formation Construisez avec l'IA). Aucune dépendance à installer.",
+  "scripts": {
+    "agents": "node scripts/construire-agents.mjs",
+    "test": "node tests/tester-api.mjs"
+  },
+  "engines": { "node": ">=20" }
+}
